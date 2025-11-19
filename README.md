@@ -170,53 +170,15 @@ php artisan breeze:install blade
 npm install && npm run build
 ```
 
-#### Step 6️⃣: Add All Project Files
 
-Copy all the files from the artifacts to your project:
-
-**📁 Migrations** → `database/migrations/`
-**📁 Models** → `app/Models/`
-**📁 Services** → `app/Services/`
-**📁 Livewire** → `app/Livewire/`
-**📁 Controllers** → `app/Http/Controllers/`
-**📁 Policies** → `app/Policies/`
-**📁 Middleware** → `app/Http/Middleware/`
-**📁 Views** → `resources/views/`
-**📁 Seeders** → `database/seeders/`
-
-#### Step 7️⃣: Configure Bootstrap
-
-Add to `bootstrap/app.php`:
-```php
-->withMiddleware(function (Middleware $middleware) {
-    $middleware->alias([
-        'admin' => \App\Http\Middleware\AdminMiddleware::class,
-    ]);
-})
-```
-
-#### Step 8️⃣: Register Policy
-
-In `app/Providers/AppServiceProvider.php`:
-```php
-use Illuminate\Support\Facades\Gate;
-use App\Models\Document;
-use App\Policies\DocumentPolicy;
-
-public function boot(): void
-{
-    Gate::policy(Document::class, DocumentPolicy::class);
-}
-```
-
-#### Step 9️⃣: Migrate & Seed
+#### Step 6️⃣: Migrate & Seed
 ```bash
 php artisan migrate
 php artisan db:seed
 php artisan storage:link
 ```
 
-#### Step 🔟: Launch! 🎉
+#### Step 7️⃣: Launch! 🎉
 ```bash
 php artisan serve
 ```
